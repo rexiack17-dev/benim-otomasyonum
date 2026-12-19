@@ -1,0 +1,22 @@
+name: Scheduled PowerShell Workflow
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  run-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu cek
+        uses: actions/checkout@v4
+
+      - name: PowerShell ile kontrol yap
+        shell: pwsh
+        run: |
+          Write-Host "Calisma zamani (UTC): $(Get-Date -Format o)"
+          Write-Host "Runner OS: $env:RUNNER_OS"
